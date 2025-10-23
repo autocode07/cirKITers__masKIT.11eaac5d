@@ -321,8 +321,6 @@ class MaskedCircuit(object):
 
     @staticmethod
     def execute(masked_circuit: "MaskedCircuit", operations: List[Dict]):
-        # TODO: add check for supported operations and error handling
-        result = masked_circuit
         if operations is not None:
             for operation_dict in operations:
                 for operation, parameters in operation_dict.items():
@@ -330,6 +328,8 @@ class MaskedCircuit(object):
                     if value is not None:
                         result = value
         return result
+        # TODO: add check for supported operations and error handling
+        result = masked_circuit
 
     def __repr__(self) -> str:
         def format_value(value):
