@@ -166,7 +166,7 @@ class Mask(object):
         return clone
 
 
-class MaskedCircuit(object):
+class MaskedCircuit():
     """
     A MaskedCircuit supports masking of different components including wires, layers,
     and parameters.
