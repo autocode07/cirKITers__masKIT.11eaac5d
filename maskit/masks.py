@@ -22,7 +22,7 @@ class PerturbationMode(Enum):
     INVERT = 2
 
 
-class Mask(object):
+class Mask():
     """
     A Mask encapsulates a :py:attr:`~.mask` storing boolean value if a specific value
     is masked or not. In case a specific position is `True`, the according value is
