@@ -372,7 +372,7 @@ class MaskedCircuit(object):
                     result += "]"
                 else:
                     if not (
-                        layer_hidden or wire_hidden or self.parameter_mask[layer][wire]
+                        wire_hidden or layer_hidden or self.parameter_mask[layer][wire]
                     ):
                         value = format_value(self.parameters[layer][wire])
                         length = len(value)
@@ -385,7 +385,7 @@ class MaskedCircuit(object):
                         result.append(f" {value}")
             result.append("]")
         result.append("]")
-        return "".join(result).format(placeholder="-" * length)
+        return "".join(result).format(placeholder=length * "-")
 
 
 if __name__ == "__main__":
