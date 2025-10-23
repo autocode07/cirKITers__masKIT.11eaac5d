@@ -230,39 +230,6 @@ class MaskedCircuit(object):
         """Returns the encapsulated parameter mask."""
         return self._parameter_mask
 
-    def perturb(
-        self,
-        axis: PerturbationAxis = PerturbationAxis.RANDOM,
-        amount: Optional[Union[int, float]] = None,
-        mode: PerturbationMode = PerturbationMode.INVERT,
-    ):
-        """
-        Perturbs the MaskedCircuit for a given ``axis`` that is of type
-        :py:class:`~.PerturbationAxis`. The perturbation is applied ``amount``times
-        and depends on the given ``mode`` of type :py:class:`~.PerturbationMode`.
-        If no amount is given, that is ``amount=None``, a random ``amount`` is
-        determined given by the actual size of the py:attr:`~.mask`. The ``amount``
-        is automatically limited to the actual size of the py:attr:`~.mask`.
-
-        :param amount: Number of items to perturb, defaults to None
-        :param axis: Which mask to perturb
-        :param mode: How to perturb, defaults to PerturbationMode.INVERT
-        :raises NotImplementedError: Raised in case of an unknown mode
-        """
-        assert mode in list(
-            PerturbationMode
-        ), f"The selected perturbation mode {mode} is not supported."
-        if amount == 0:
-            return
-        if axis == PerturbationAxis.LAYERS:
-            self._layer_mask.perturb(amount=amount, mode=mode)
-        elif axis == PerturbationAxis.WIRES:
-            self._wire_mask.perturb(amount=amount, mode=mode)
-        elif axis == PerturbationAxis.RANDOM:  # Axis is on parameters
-            self._parameter_mask.perturb(amount=amount, mode=mode)
-        else:
-            raise NotImplementedError(f"The perturbation {axis} is not supported")
-
     def shrink(self, axis: PerturbationAxis = PerturbationAxis.LAYERS, amount: int = 1):
         if axis == PerturbationAxis.LAYERS:
             self._layer_mask.shrink(amount)
